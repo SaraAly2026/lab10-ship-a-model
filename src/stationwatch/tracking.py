@@ -24,6 +24,7 @@ def get_git_commit():
     except (subprocess.CalledProcessError, FileNotFoundError):
         return "unknown"
 
+
 def load_runs(runs_dir="runs"):
     file_path = Path(runs_dir) / "runs.jsonl"
 
@@ -31,11 +32,7 @@ def load_runs(runs_dir="runs"):
         return []
 
     with file_path.open(encoding="utf-8") as file:
-        return [
-            json.loads(line)
-            for line in file
-            if line.strip()
-        ]
+        return [json.loads(line) for line in file if line.strip()]
 
 
 def get_best_run(runs, metric="f2"):
