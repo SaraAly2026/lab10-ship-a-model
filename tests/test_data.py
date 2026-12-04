@@ -30,3 +30,16 @@ def test_different_seed_different_fingerprint():
     train2, _, _ = split_data(Config(seed=70))
 
     assert data_fingerprint(train1) != data_fingerprint(train2)
+
+
+def test_test_set_remains_fixed():
+    train1, val1, test1 = split_data(Config(seed=42))
+    train2, val2, test2 = split_data(Config(seed=70))
+
+    assert set(test1.index) == set(test2.index)
+
+    assert set(train1.index) != set(train2.index)
+    assert set(val1.index) != set(val2.index)
+
+    assert set(train2.index).isdisjoint(test1.index)
+    assert set(val2.index).isdisjoint(test1.index)

@@ -1,5 +1,6 @@
 import hashlib
 
+import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from bike_data import TARGET, make_station_hours
@@ -31,16 +32,26 @@ def split_data(config: Config):
     train, remaining = train_test_split(
         df,
         test_size=0.4,
-        random_state=config.seed,
+        random_state=42,
         stratify=df[TARGET],
     )
 
     validation, test = train_test_split(
         remaining,
         test_size=0.5,
-        random_state=config.seed,
+        random_state=42,
         stratify=remaining[TARGET],
     )
+
+    if config.seed != 42:
+        development = pd.concat([train, validation])
+
+        train, validation = train_test_split(
+            development,
+            test_size=0.25,
+            random_state=config.seed,
+            stratify=development[TARGET],
+        )
 
     return train, validation, test
 
