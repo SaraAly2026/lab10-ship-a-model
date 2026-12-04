@@ -1,0 +1,35 @@
+{
+    "config": {
+        "seed": 42,
+        "model_type": "logistic",
+        "logistic_c": 10.0,
+        "forest_n_estimators": 100,
+        "forest_max_depth": 10,
+        "threshold": 0.15,
+        "runs_dir": "runs",
+        "registry_dir": "registry"
+    },
+    "data_fingerprint": "2985b1501ec4d17ea5b1e5237b342b11e8e5f56bcf59e211edeae1af6d5d9030",
+    "git_commit": "7098b794f97041c27adf721375e04f0e60cde819",
+    "validation_metrics": {
+        "accuracy": 0.7566666666666667,
+        "precision": 0.5093632958801498,
+        "recall": 0.9006622516556292,
+        "f1": 0.6507177033492823,
+        "f2": 0.7807118254879449
+    },
+    "test_metrics": {
+        "accuracy": 0.7833333333333333,
+        "precision": 0.5416666666666666,
+        "recall": 0.9039735099337748,
+        "f1": 0.6774193548387096,
+        "f2": 0.7973130841121495
+    },
+    "test_rows": 1200,
+    "confusion_matrix": {
+        "true_negatives": 667,
+        "false_positives": 231,
+        "false_negatives": 29,
+        "true_positives": 273
+    }
+}
