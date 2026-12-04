@@ -1,0 +1,38 @@
+{
+    "config": {
+        "seed": 42,
+        "model_type": "logistic",
+        "logistic_c": 1.0,
+        "forest_n_estimators": 100,
+        "forest_max_depth": 10,
+        "threshold": 0.15,
+        "runs_dir": "runs",
+        "registry_dir": "registry"
+    },
+    "validation_metrics": {
+        "accuracy": 0.7541666666666667,
+        "precision": 0.5065176908752328,
+        "recall": 0.9006622516556292,
+        "f1": 0.6483909415971395,
+        "f2": 0.7793696275071633
+    },
+    "baseline_metrics": {
+        "accuracy": 0.7483333333333333,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0
+    },
+    "data_fingerprint": "2985b1501ec4d17ea5b1e5237b342b11e8e5f56bcf59e211edeae1af6d5d9030",
+    "git_commit": "21cec9d1b6e70379b5821cf2d8b75e61db65c78f",
+    "version": "v0001",
+    "model_hash": "acaf3e9a6dd22571af7d0476a310403e128c082e1e4b3788f2202cac6dd6b7be",
+    "library_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "PyYAML": "6.0.4",
+        "gradio": "6.33.0"
+    }
+}

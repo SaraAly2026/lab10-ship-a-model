@@ -1,0 +1,77 @@
+# StationWatch Application Check
+
+Date: 2026-12-04
+Model version: v0002
+Model type: Logistic Regression
+Decision threshold: 0.15
+
+## 1. Application Startup
+
+Command: python -m stationwatch.serve
+
+Output:
+Loaded model: v0002
+Running on local URL: http://127.0.0.1:7860
+
+Status: PASS
+
+## 2. Valid Input Prediction
+
+Input values:
+- hour: 17
+- weekday: 2
+- temp_c: 22
+- rain_mm: 0
+- capacity: 25
+- bikes_now: 3
+- event_nearby: 1
+- minutes_since_restock: 120
+
+Actual probability: 88.83%
+Expected classification: High risk
+
+Status: PASS
+
+## 3. Invalid Hour
+
+Input: hour = 30
+
+Actual error:
+Hour must be between 5 and 22
+
+Status: PASS
+
+## 4. Invalid Bike Capacity
+
+Input: capacity = 25, bikes_now = 30
+
+Actual error:
+Bikes must be between 0 and capacity
+
+Status: PASS
+
+## 5. Missing Input
+
+Input: temp_c left empty
+
+Actual error:
+Missing input: temp_c
+
+Status: PASS
+
+## 6. Nonexistent Model Version
+
+Environment variable: MODEL_VERSION=v9999
+
+Actual error:
+ValueError: Model version v9999 not found. Available versions: v0001, v0002
+
+The application refused to start with an unavailable model version.
+
+Status: PASS
+
+## Conclusion
+
+Application startup, prediction, input validation, and model version validation were successfully tested. The application rejected invalid inputs with clear error messages.
+
+These checks verify application behavior, not predictive performance on real-world station data.

@@ -1,0 +1,4 @@
+seed: 42
+model_type: logistic
+logistic_c: 10.0
+threshold: 0.15
